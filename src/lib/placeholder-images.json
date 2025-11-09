@@ -83,6 +83,72 @@
       "description": "Illustration or photo related to therapeutics.",
       "imageUrl": "https://images.unsplash.com/photo-1540205895360-4ad4cffb3aa8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwaHlzaWNhbCUyMHRoZXJhcHl8ZW58MHx8fHwxNzYyNjgyNjQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "physical therapy"
+    },
+    {
+      "id": "blog-1",
+      "description": "Abstract image representing personalized medicine.",
+      "imageUrl": "https://images.unsplash.com/photo-1597269953620-3d03a04d3d5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzY2llbmNlJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3NjI2ODE5MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "science technology"
+    },
+    {
+      "id": "blog-2",
+      "description": "Image representing a heart-healthy lifestyle.",
+      "imageUrl": "https://images.unsplash.com/photo-1547592180-85f173990554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjI1NzkzNDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy food"
+    },
+    {
+      "id": "blog-3",
+      "description": "A child at a dental clinic.",
+      "imageUrl": "https://images.unsplash.com/photo-1565090567208-c8038cfcf6cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaGlsZCUyMGRlbnRpc3R8ZW58MHx8fHwxNzYyNjgyODc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "child dentist"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Hospital waiting room.",
+      "imageUrl": "https://images.unsplash.com/photo-1593098658611-e9989ef2eaca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aG9zcGl0YWwlMjB3YWl0aW5nfGVufDB8fHx8MTc2MjY4Mjg3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital waiting"
+    },
+    {
+      "id": "gallery-2",
+      "description": "A modern operating room.",
+      "imageUrl": "https://images.unsplash.com/photo-1734094546615-045bf5f7ea0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvcGVyYXRpbmclMjByb29tfGVufDB8fHx8MTc2MjYwNTQ2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "operating room"
+    },
+    {
+      "id": "gallery-3",
+      "description": "A doctor consulting with a patient.",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkb2N0b3IlMjBwYXRpZW50fGVufDB8fHx8MTc2MjU4OTE5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor patient"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A close-up of medical equipment.",
+      "imageUrl": "https://images.unsplash.com/photo-1606206873764-fd15e242df52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwZXF1aXBtZW50fGVufDB8fHx8MTc2MjY4Mjg3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical equipment"
+    },
+    {
+      "id": "gallery-5",
+      "description": "A group of nurses.",
+      "imageUrl": "https://images.unsplash.com/photo-1676552055618-22ec8cde399a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxudXJzZXMlMjB0ZWFtfGVufDB8fHx8MTc2MjY4Mjg3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nurses team"
+    },
+    {
+      "id": "gallery-6",
+      "description": "The exterior of the LifeCarest building.",
+      "imageUrl": "https://images.unsplash.com/photo-1586773860383-dab5f3bc1bcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxob3NwaXRhbCUyMGV4dGVyaW9yfGVufDB8fHx8MTc2MjY4Mjg3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital exterior"
+    },
+    {
+      "id": "gallery-7",
+      "description": "A physical therapy session.",
+      "imageUrl": "https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaHlzaWNhbCUyMHRoZXJhcHl8ZW58MHx8fHwxNzYyNjgyNjQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "physical therapy"
+    },
+    {
+      "id": "gallery-8",
+      "description": "A laboratory with a scientist.",
+      "imageUrl": "https://images.unsplash.com/photo-1614934273316-5bbe576f8567?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzY2llbmNlJTIwbGFib3JhdG9yeXxlbnwwfHx8fDE3NjI2MjU0NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "science laboratory"
     }
   ]
 }

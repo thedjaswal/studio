@@ -43,11 +43,14 @@ export async function submitContactForm(prevState: any, formData: FormData) {
       ...parsed.data,
     };
 
-    let fileExists = false;
+    let fileContent = "";
     try {
-        await fs.access(submissionsFilePath);
-        fileExists = true;
-    } catch (e) {}
+        fileContent = await fs.readFile(submissionsFilePath, 'utf8');
+    } catch (e) {
+        // File doesn't exist, will be created
+    }
+
+    const fileExists = fileContent.length > 0;
 
     const csvData = Papa.unparse([newSubmission], {
         header: !fileExists,

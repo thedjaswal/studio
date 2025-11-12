@@ -24,11 +24,11 @@ const PageBanner = ({ title, description }: { title: string; description: string
   );
 
 // The action URL for your Google Form
-const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/viewform?usp=header";
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/formResponse";
 
 // The 'name' attributes for your form fields, taken from the Google Form
 const NAME_ID = "entry.2005620554";
-const EMAIL_ID = "entry.1045781291"; // Reverting to original Email ID as the one provided was for phone
+const EMAIL_ID = "entry.1045781291";
 const PHONE_ID = "entry.1166974658";
 const MESSAGE_ID = "entry.839337160";
 
@@ -36,53 +36,25 @@ export default function ContactPage() {
     const { toast } = useToast();
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+        // We don't preventDefault, we let the form submit to the iframe
         setIsSubmitting(true);
         
-        const form = event.currentTarget;
-        
-        // This hidden iframe is a trick to submit the form without navigating away
-        const iframe = document.createElement("iframe");
-        iframe.name = "hidden_iframe";
-        iframe.id = "hidden_iframe";
-        iframe.style.display = "none";
-        document.body.appendChild(iframe);
-
-        form.target = iframe.name;
-        
-        // Now we can submit the form
-        form.submit();
-
-        // We can't know for sure if it was successful due to cross-origin policies,
-        // but we can assume it was and give the user feedback.
-        // We'll wait a moment to allow the submission to process.
-        iframe.onload = () => {
+        // After a short delay, we assume the submission was successful
+        // and provide feedback to the user.
+        setTimeout(() => {
             setIsSubmitting(false);
             toast({
                 title: "Message Sent!",
                 description: "Thank you for contacting us. We will get back to you shortly.",
             });
-            form.reset();
-            document.body.removeChild(iframe);
-        }
-        
-        // Failsafe timeout in case onload doesn't fire
-        setTimeout(() => {
-            if (document.getElementById("hidden_iframe")){
-                setIsSubmitting(false);
-                toast({
-                    title: "Message Sent!",
-                    description: "Thank you for contacting us. We will get back to you shortly.",
-                });
-                form.reset();
-                document.body.removeChild(iframe);
-            }
-        }, 2000);
+            (event.target as HTMLFormElement).reset();
+        }, 1500); // 1.5 second delay
     };
 
   return (
     <div>
+        <iframe name="hidden_iframe" id="hidden_iframe" style={{display: 'none'}}></iframe>
         <PageBanner
             title="Contact Us"
             description="We're here to help. Reach out to us with any questions or to schedule an appointment."
@@ -98,6 +70,7 @@ export default function ContactPage() {
                            <form 
                                 action={GOOGLE_FORM_URL}
                                 method="POST"
+                                target="hidden_iframe"
                                 onSubmit={handleSubmit}
                                 className="space-y-6"
                            >

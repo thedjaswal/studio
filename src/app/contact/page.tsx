@@ -1,11 +1,9 @@
 
 "use client";
 
-import Image from "next/image";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,7 +36,6 @@ const formSchema = z.object({
 });
 
 export default function ContactPage() {
-  const mapImage = PlaceHolderImages.find((p) => p.id === "contact-map");
   const { toast } = useToast();
   const { firestore } = useFirebase();
 
@@ -182,16 +179,15 @@ export default function ContactPage() {
                             </CardContent>
                         </Card>
                         <div className="rounded-lg overflow-hidden shadow-lg h-80">
-                            {mapImage && (
-                                <Image
-                                src={mapImage.imageUrl}
-                                alt={mapImage.description}
-                                data-ai-hint={mapImage.imageHint}
-                                width={800}
-                                height={600}
-                                className="w-full h-full object-cover rounded-lg"
-                                />
-                            )}
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.3059495444!2d-74.25986549999999!3d40.6971494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1680081324785!5m2!1sen!2sin"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen={true}
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                            ></iframe>
                         </div>
                     </div>
                 </div>

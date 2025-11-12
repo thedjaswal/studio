@@ -54,6 +54,7 @@ export default async function AdminPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
+                                <TableHead>Date</TableHead>
                                 <TableHead>Name</TableHead>
                                 <TableHead>Email</TableHead>
                                 <TableHead>Phone</TableHead>
@@ -64,6 +65,7 @@ export default async function AdminPage() {
                             {submissions.length > 0 ? (
                                 submissions.map((submission: any, index: number) => (
                                     <TableRow key={index}>
+                                        <TableCell>{submission.submissionDate}</TableCell>
                                         <TableCell>{submission.name}</TableCell>
                                         <TableCell>{submission.email}</TableCell>
                                         <TableCell>{submission.phone || 'N/A'}</TableCell>
@@ -72,7 +74,7 @@ export default async function AdminPage() {
                                 ))
                             ) : (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="text-center">No submissions yet.</TableCell>
+                                    <TableCell colSpan={5} className="text-center">No submissions yet.</TableCell>
                                 </TableRow>
                             )}
                         </TableBody>

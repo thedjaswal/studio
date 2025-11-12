@@ -34,8 +34,8 @@ export function CustomCursor() {
     document.body.addEventListener("mouseover", handleMouseOver, true);
     
     const animateCursor = () => {
-      trailingPosition.current.x += (position.x - trailingPosition.current.x) * 0.05;
-      trailingPosition.current.y += (position.y - trailingPosition.current.y) * 0.05;
+      trailingPosition.current.x += (position.x - trailingPosition.current.x) * 0.1;
+      trailingPosition.current.y += (position.y - trailingPosition.current.y) * 0.1;
       
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${trailingPosition.current.x}px, ${trailingPosition.current.y}px, 0)`;
@@ -58,7 +58,8 @@ export function CustomCursor() {
       <div
         ref={cursorRef}
         className={cn(
-          "pointer-events-none fixed top-0 left-0 z-50 rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform duration-200",
+          "pointer-events-none fixed top-0 left-0 z-50 rounded-full -translate-x-1/2 -translate-y-1/2",
+          "transition-[width,height,background-color] duration-300 ease-in-out",
           isHovering
             ? "bg-primary/20"
             : "bg-primary"

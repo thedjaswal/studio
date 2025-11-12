@@ -1,4 +1,3 @@
-
 import React from 'react';
 import {
   Table,
@@ -39,13 +38,20 @@ async function getSubmissions() {
       skipEmptyLines: true,
       trimHeaders: true,
       transformHeader: (h) => h.trim(),
+      // force newline handling in case the file uses different line endings
+      newline: '\n',
     });
+
+    // show parsing issues in server logs to help debugging
+    if (parsed.errors && parsed.errors.length) {
+      console.warn('CSV parse warnings/errors:', parsed.errors);
+    }
 
     // parsed.data is an array of objects keyed by the header names
     const rows = Array.isArray(parsed.data) ? parsed.data : [];
 
     const cleaned = rows
-      .map((row: any) => {
+      .map((row: any, idx: number) => {
         // Normalize keys and guard against missing fields
         const timestamp = row.timestamp || row.Timestamp || row.time || null;
         const name = (row.name || row.Name || '').toString().trim();
@@ -53,22 +59,26 @@ async function getSubmissions() {
         const phone = (row.phone || row.Phone || '').toString().trim();
         const message = (row.message || row.Message || '').toString().trim();
 
-        if (!timestamp) return null; // skip rows without timestamp
-
-        // Format timestamp to a readable string (YYYY-MM-DD HH:MM:SS)
-        let submissionDate = 'Invalid date';
-        try {
-          const dt = new Date(timestamp);
-          if (!isNaN(dt.getTime())) {
-            // produce YYYY-MM-DD HH:MM:SS in UTC
-            const iso = dt.toISOString().replace('T', ' ').split('.')[0];
-            submissionDate = iso; // example: 2025-11-12 10:57:39
+        // If timestamp missing but some other fields present, still include the row
+        // but mark date as 'Unknown'. This avoids silently dropping rows.
+        let submissionDate = 'Unknown';
+        if (timestamp) {
+          try {
+            const dt = new Date(timestamp);
+            if (!isNaN(dt.getTime())) {
+              const iso = dt.toISOString().replace('T', ' ').split('.')[0];
+              submissionDate = iso; // example: 2025-11-12 10:57:39
+            } else {
+              submissionDate = String(timestamp).trim();
+            }
+          } catch (e) {
+            submissionDate = String(timestamp);
           }
-        } catch (e) {
-          submissionDate = String(timestamp);
         }
 
         return {
+          // keep original index as fallback key
+          _idx: idx,
           submissionDate,
           name: name || 'Anonymous',
           email: email || 'N/A',
@@ -111,7 +121,7 @@ export default async function AdminPage() {
             <TableBody>
               {submissions.length > 0 ? (
                 submissions.map((s: any, i: number) => (
-                  <TableRow key={i}>
+                  <TableRow key={s._idx}>
                     <TableCell>{s.submissionDate}</TableCell>
                     <TableCell>{s.name}</TableCell>
                     <TableCell>{s.email}</TableCell>

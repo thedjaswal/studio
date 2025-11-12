@@ -24,7 +24,7 @@ const PageBanner = ({ title, description }: { title: string; description: string
   );
 
 // The action URL for your Google Form
-const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/formResponse";
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/viewform?usp=header";
 
 // The 'name' attributes for your form fields, taken from the Google Form
 const NAME_ID = "entry.2005620554";

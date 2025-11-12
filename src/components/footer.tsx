@@ -11,7 +11,7 @@ const socialLinks = [
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
-  { href: "/doctors", label: "Doctors" },
+  { href: "/doctors", label: "Team" },
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
   { href: "/gallery", label: "Gallery" },
@@ -64,7 +64,14 @@ export function Footer() {
             <h3 className="text-lg font-semibold text-foreground mb-4">Quick Links</h3>
             <ul className="space-y-2">
               {quickLinks.map(link => (
-                <li key={link.label}><Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">{link.label}</Link></li>
+                <li key={link.label}>
+                  <Link 
+                    href={link.href} 
+                    className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>

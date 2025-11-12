@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/toaster";
+import { CustomCursor } from "@/components/custom-cursor";
 
 export const metadata: Metadata = {
   title: "LifeCarest Clone",
@@ -36,6 +37,7 @@ export default function RootLayout({
           ptSans.variable
         )}
       >
+        <CustomCursor />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />

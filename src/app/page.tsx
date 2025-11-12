@@ -182,7 +182,7 @@ function WelcomeSection({ welcomeImage }: { welcomeImage: any }) {
                     data-ai-hint={welcomeImage.imageHint}
                     width={600}
                     height={800}
-                    className="w-full h-auto object-cover rounded-lg"
+                    className="w-full h-auto object-cover rounded-lg animate-float"
                 />
             )}
           </div>

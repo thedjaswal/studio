@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemoFirebase } from '@/firebase/provider';
 import { useFirebase, useCollection } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -40,7 +40,7 @@ const PageBanner = ({ title, description }: { title: string; description: string
 export default function AdminPage() {
   const { firestore } = useFirebase();
 
-  const contactRequestsQuery = useMemo(() => {
+  const contactRequestsQuery = useMemoFirebase(() => {
     if (!firestore) return null;
     return query(
       collection(firestore, 'contactRequests'),

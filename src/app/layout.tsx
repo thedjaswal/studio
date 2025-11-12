@@ -33,7 +33,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          "min-h-screen bg-background font-body antialiased flex flex-col cursor-none",
+          "min-h-screen bg-background font-body antialiased flex flex-col",
           ptSans.variable
         )}
       >

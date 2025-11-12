@@ -8,10 +8,10 @@ import { Button } from "@/components/ui/button";
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
   <section className="bg-primary/10 py-20">
     <div className="container mx-auto px-4 text-center">
-      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline animate-fade-in-down">
+      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
         {title}
       </h1>
-      <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up">
+      <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
         {description}
       </p>
     </div>
@@ -62,7 +62,7 @@ export default function BlogPage() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogPosts.map((post, index) => (
-              <Card key={post.id} className="flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 animate-fade-in-up rounded-lg" style={{animationDelay: `${index * 150}ms`}}>
+              <Card key={post.id} className="flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 rounded-lg">
                 {post.image && (
                   <div className="aspect-video relative overflow-hidden rounded-t-lg">
                     <Image

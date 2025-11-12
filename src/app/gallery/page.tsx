@@ -5,10 +5,10 @@ import { Card, CardContent } from "@/components/ui/card";
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
   <section className="bg-primary/10 py-20">
     <div className="container mx-auto px-4 text-center">
-      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline animate-fade-in-down">
+      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
         {title}
       </h1>
-      <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up">
+      <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
         {description}
       </p>
     </div>
@@ -38,7 +38,7 @@ export default function GalleryPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
               image && (
-                <Card key={index} className="overflow-hidden group animate-fade-in-up rounded-lg" style={{animationDelay: `${index * 100}ms`}}>
+                <Card key={index} className="overflow-hidden group rounded-lg">
                   <CardContent className="p-0">
                     <div className="aspect-square relative">
                         <Image

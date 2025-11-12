@@ -19,6 +19,9 @@ import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { useFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { addDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -27,9 +30,7 @@ const formSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address.",
   }),
-  subject: z.string().min(5, {
-    message: "Subject must be at least 5 characters.",
-  }),
+  phoneNumber: z.string().optional(),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
@@ -38,10 +39,10 @@ const formSchema = z.object({
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
       <div className="container mx-auto px-4 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline animate-fade-in-down">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
           {title}
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up">
+        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
           {description}
         </p>
       </div>
@@ -50,6 +51,7 @@ const PageBanner = ({ title, description }: { title: string; description: string
 
 export default function ContactPage() {
   const { toast } = useToast();
+  const { firestore } = useFirebase();
   const mapImage = PlaceHolderImages.find((p) => p.id === "contact-map");
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -57,13 +59,26 @@ export default function ContactPage() {
     defaultValues: {
       name: "",
       email: "",
-      subject: "",
+      phoneNumber: "",
       message: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    if (!firestore) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not connect to the database. Please try again later.",
+        });
+        return;
+    }
+    const contactRequestsCollection = collection(firestore, "contactRequests");
+    addDocumentNonBlocking(contactRequestsCollection, {
+        ...values,
+        submissionDate: new Date().toISOString(),
+    });
+
     toast({
       title: "Message Sent!",
       description: "Thank you for contacting us. We will get back to you shortly.",
@@ -81,7 +96,7 @@ export default function ContactPage() {
             <div className="container mx-auto px-4">
                 <div className="grid lg:grid-cols-2 gap-12">
                     {/* Contact Form */}
-                    <Card className="animate-fade-in-right">
+                    <Card>
                         <CardHeader>
                             <CardTitle>Send us a Message</CardTitle>
                         </CardHeader>
@@ -116,12 +131,12 @@ export default function ContactPage() {
                                     />
                                     <FormField
                                         control={form.control}
-                                        name="subject"
+                                        name="phoneNumber"
                                         render={({ field }) => (
                                             <FormItem>
-                                            <FormLabel>Subject</FormLabel>
+                                            <FormLabel>Phone Number (Optional)</FormLabel>
                                             <FormControl>
-                                                <Input placeholder="Appointment Inquiry" {...field} />
+                                                <Input placeholder="+1 (555) 123-4567" {...field} />
                                             </FormControl>
                                             <FormMessage />
                                             </FormItem>
@@ -147,7 +162,7 @@ export default function ContactPage() {
                     </Card>
 
                     {/* Contact Info */}
-                    <div className="space-y-8 animate-fade-in-left">
+                    <div className="space-y-8">
                         <Card>
                             <CardHeader>
                                 <CardTitle>Contact Information</CardTitle>

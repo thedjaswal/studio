@@ -40,7 +40,7 @@ export async function submitContactForm(prevState: any, formData: FormData) {
     
     const newSubmission = {
         ...parsed.data,
-        submissionDate: new Date().toISOString().split('T')[0] // YYYY-MM-DD
+        timestamp: new Date().toISOString()
     };
 
     let fileContent = "";
@@ -54,7 +54,7 @@ export async function submitContactForm(prevState: any, formData: FormData) {
 
     const csvData = Papa.unparse([newSubmission], {
         header: !fileExistsAndHasContent,
-        columns: ["submissionDate", "name", "email", "phone", "message"]
+        columns: ["timestamp", "name", "email", "phone", "message"]
     });
 
     await fs.appendFile(submissionsFilePath, (fileExistsAndHasContent ? "\n" : "") + csvData);

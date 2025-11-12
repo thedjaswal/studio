@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   Table,
@@ -26,7 +27,7 @@ const PageBanner = ({ title, description }: { title: string; description: string
 
 /**
  * Reads the CSV file located at /data/submissions.csv
- * Expected CSV header: submissionDate,name,email,phone,message
+ * Expected CSV header: timestamp,name,email,phone,message
  */
 async function getSubmissions() {
   const submissionsFilePath = path.join(process.cwd(), 'data', 'submissions.csv');
@@ -45,23 +46,26 @@ async function getSubmissions() {
 
     const cleaned = rows
       .map((row: any) => {
-        // This is for old data that might have the timestamp in the message
-        if (row.message && !row.submissionDate) {
-            const match = row.message.match(/(.*)(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z)$/s);
-            if (match) {
-                row.message = match[1].trim();
-                row.submissionDate = new Date(match[2]).toISOString().split('T')[0];
-            }
-        }
-        
         // Normalize keys and guard against missing fields
-        const submissionDate = row.submissionDate || null;
+        const timestamp = row.timestamp || null;
         const name = (row.name || '').toString().trim();
         const email = (row.email || '').toString().trim();
         const phone = (row.phone || '').toString().trim();
         const message = (row.message || '').toString().trim();
 
-        if (!submissionDate) return null; // skip rows without submissionDate
+        if (!timestamp) return null; // skip rows without timestamp
+
+        // Format timestamp to a readable string (YYYY-MM-DD HH:MM:SS)
+        let submissionDate = 'Invalid date';
+        try {
+          const dt = new Date(timestamp);
+          if (!isNaN(dt.getTime())) {
+            // produce YYYY-MM-DD HH:MM:SS in UTC
+            submissionDate = dt.toISOString().replace('T', ' ').split('.')[0];
+          }
+        } catch (e) {
+          submissionDate = String(timestamp);
+        }
 
         return {
           submissionDate,
@@ -96,7 +100,7 @@ export default async function AdminPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Date</TableHead>
+                <TableHead>Date & Time (UTC)</TableHead>
                 <TableHead>Name</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Phone</TableHead>

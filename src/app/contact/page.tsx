@@ -1,40 +1,10 @@
+
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { useFirebase } from "@/firebase";
-import { collection } from "firebase/firestore";
-import { addDocumentNonBlocking } from "@/firebase/non-blocking-updates";
-
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
-  }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
-  phoneNumber: z.string().optional(),
-  message: z.string().min(10, {
-    message: "Message must be at least 10 characters.",
-  }),
-});
 
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
@@ -50,41 +20,16 @@ const PageBanner = ({ title, description }: { title: string; description: string
   );
 
 export default function ContactPage() {
-  const { toast } = useToast();
-  const { firestore } = useFirebase();
   const mapImage = PlaceHolderImages.find((p) => p.id === "contact-map");
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phoneNumber: "",
-      message: "",
-    },
-  });
+  // To embed your own Google Form:
+  // 1. Create your form in Google Forms.
+  // 2. Click the "Send" button in the top right.
+  // 3. Go to the "<>" (Embed) tab.
+  // 4. Click "Copy" to get the HTML embed code.
+  // 5. Paste the entire <iframe> code here, replacing the placeholder below.
+  const googleFormEmbedCode = '<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc_1J3v-p2-0J_1hJg8gJ1hJg8gJ1hJg8gJ1hJg8gJ1hJg/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>';
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!firestore) {
-        toast({
-            variant: "destructive",
-            title: "Error",
-            description: "Could not connect to the database. Please try again later.",
-        });
-        return;
-    }
-    const contactRequestsCollection = collection(firestore, "contactRequests");
-    addDocumentNonBlocking(contactRequestsCollection, {
-        ...values,
-        submissionDate: new Date().toISOString(),
-    });
-
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We will get back to you shortly.",
-    });
-    form.reset();
-  }
 
   return (
     <div>
@@ -95,69 +40,13 @@ export default function ContactPage() {
         <section className="py-16 md:py-24">
             <div className="container mx-auto px-4">
                 <div className="grid lg:grid-cols-2 gap-12">
-                    {/* Contact Form */}
+                    {/* Google Form Embed */}
                     <Card>
                         <CardHeader>
                             <CardTitle>Send us a Message</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <Form {...form}>
-                                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                                    <FormField
-                                        control={form.control}
-                                        name="name"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                            <FormLabel>Full Name</FormLabel>
-                                            <FormControl>
-                                                <Input placeholder="John Doe" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="email"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                            <FormLabel>Email Address</FormLabel>
-                                            <FormControl>
-                                                <Input placeholder="john.doe@example.com" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="phoneNumber"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                            <FormLabel>Phone Number (Optional)</FormLabel>
-                                            <FormControl>
-                                                <Input placeholder="+1 (555) 123-4567" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="message"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                            <FormLabel>Message</FormLabel>
-                                            <FormControl>
-                                                <Textarea placeholder="Your message here..." className="min-h-[120px]" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <Button type="submit" size="lg" className="w-full" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>Send Message</Button>
-                                </form>
-                            </Form>
+                          <div dangerouslySetInnerHTML={{ __html: googleFormEmbedCode }} />
                         </CardContent>
                     </Card>
 

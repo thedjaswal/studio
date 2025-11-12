@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -43,6 +44,8 @@ async function getSubmissions() {
         const email = (row.email || row.Email || '').toString().trim();
         const phone = (row.phone || row.Phone || '').toString().trim();
         const message = (row.message || row.Message || '').toString().trim();
+        const type = (row.type || 'Contact').toString().trim();
+
 
         let submissionDate = 'Unknown';
         if (timestamp) {
@@ -70,12 +73,16 @@ async function getSubmissions() {
           email: email || 'N/A',
           phone: phone || 'N/A',
           message: message || '',
+          type,
         };
       })
       .filter(Boolean);
 
     return cleaned.reverse();
   } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') {
+      return [];
+    }
     console.error('Failed to read submissions file:', error);
     return [];
   }

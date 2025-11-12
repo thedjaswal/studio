@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { PT_Sans } from "next/font/google";
 import "./globals.css";
@@ -5,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/toaster";
+import { AppointmentProvider } from "@/components/appointment-provider";
+import { AppointmentModal } from "@/components/appointment-modal";
 
 export const metadata: Metadata = {
   title: "LifeCarest Clone",
@@ -36,10 +39,13 @@ export default function RootLayout({
           ptSans.variable
         )}
       >
-        <Header />
-        <main className="flex-grow">{children}</main>
-        <Footer />
-        <Toaster />
+        <AppointmentProvider>
+          <Header />
+          <main className="flex-grow">{children}</main>
+          <Footer />
+          <Toaster />
+          <AppointmentModal />
+        </AppointmentProvider>
       </body>
     </html>
   );

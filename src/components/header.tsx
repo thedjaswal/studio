@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
+import { AppointmentModalTrigger } from "@/components/appointment-modal";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -67,9 +69,9 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <Button asChild className="hidden lg:flex" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
-              <Link href="/contact">Make an Appointment</Link>
-            </Button>
+             <AppointmentModalTrigger asChild className="hidden lg:flex" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
+              <Button>Make an Appointment</Button>
+            </AppointmentModalTrigger>
 
             {/* Mobile Menu */}
             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
@@ -104,11 +106,9 @@ export function Header() {
                       </Link>
                     ))}
                   </nav>
-                  <Button asChild className="mt-8 w-full" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
-                    <Link href="/contact" onClick={() => setMenuOpen(false)}>
-                      Make an Appointment
-                    </Link>
-                  </Button>
+                  <AppointmentModalTrigger asChild className="mt-8 w-full" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
+                    <Button onClick={() => setMenuOpen(false)}>Make an Appointment</Button>
+                  </AppointmentModalTrigger>
                 </div>
               </SheetContent>
             </Sheet>

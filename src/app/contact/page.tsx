@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { submitContactForm } from "@/app/contact/actions";
+import { AppointmentModalTrigger } from "@/components/appointment-modal";
 
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
@@ -95,6 +96,13 @@ export default function ContactPage() {
 
                     {/* Contact Info */}
                     <div className="space-y-8">
+                        <div className="space-y-4">
+                            <h3 className="text-2xl font-bold font-headline">Or, Book an Appointment Directly</h3>
+                            <p className="text-muted-foreground">Skip the form and schedule your visit now.</p>
+                            <AppointmentModalTrigger asChild>
+                                <Button size="lg" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>Make an Appointment</Button>
+                            </AppointmentModalTrigger>
+                        </div>
                         <Card>
                             <CardHeader>
                                 <CardTitle>Contact Information</CardTitle>
@@ -123,17 +131,7 @@ export default function ContactPage() {
                                 </div>
                             </CardContent>
                         </Card>
-                        <div className="rounded-lg overflow-hidden shadow-lg h-80">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8392319293!2d77.06889754726562!3d28.5272803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x37205b715389640!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1680081324785!5m2!1sen!2sin"
-                                width="100%"
-                                height="100%"
-                                style={{ border: 0 }}
-                                allowFullScreen={true}
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                            ></iframe>
-                        </div>
+                        
                     </div>
                 </div>
             </div>

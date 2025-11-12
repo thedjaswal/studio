@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -19,6 +20,8 @@ type Submission = {
     email: string;
     phone: string;
     message: string;
+    type?: string;
+    date?: string;
 };
 
 type SubmissionsTableProps = {
@@ -30,11 +33,15 @@ export default function SubmissionsTable({ submissions }: SubmissionsTableProps)
     const [currentPage, setCurrentPage] = useState(1);
     const [rowsPerPage, setRowsPerPage] = useState(10);
 
+    const hasTypeColumn = useMemo(() => submissions.some(s => s.type), [submissions]);
+    const hasDateColumn = useMemo(() => submissions.some(s => s.date), [submissions]);
+
     const filteredSubmissions = useMemo(() => {
         return submissions.filter(submission =>
             submission.name.toLowerCase().includes(filter.toLowerCase()) ||
             submission.email.toLowerCase().includes(filter.toLowerCase()) ||
-            submission.message.toLowerCase().includes(filter.toLowerCase())
+            submission.message.toLowerCase().includes(filter.toLowerCase()) ||
+            (submission.type && submission.type.toLowerCase().includes(filter.toLowerCase()))
         );
     }, [submissions, filter]);
 
@@ -53,12 +60,24 @@ export default function SubmissionsTable({ submissions }: SubmissionsTableProps)
         setCurrentPage(prev => Math.min(prev + 1, totalPages));
     };
 
+  const allHeaders = [
+    { key: 'submissionDate', label: 'Submission Date (UTC)' },
+    { key: 'name', label: 'Name' },
+    { key: 'email', label: 'Email' },
+    { key: 'phone', label: 'Phone' },
+    { key: 'date', label: 'Preferred Date', condition: hasDateColumn },
+    { key: 'type', label: 'Type', condition: hasTypeColumn },
+    { key: 'message', label: 'Message' },
+  ];
+
+  const headers = allHeaders.filter(h => h.condition !== false);
+  const colSpan = headers.length;
 
   return (
     <div className="space-y-4">
         <div className="flex justify-between items-center">
             <Input
-                placeholder="Filter by name, email, or message..."
+                placeholder="Filter by name, email, message, or type..."
                 value={filter}
                 onChange={(e) => {
                     setFilter(e.target.value);
@@ -71,27 +90,23 @@ export default function SubmissionsTable({ submissions }: SubmissionsTableProps)
         <Table>
             <TableHeader>
             <TableRow>
-                <TableHead>Date & Time (UTC)</TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Phone</TableHead>
-                <TableHead>Message</TableHead>
+                {headers.map(h => <TableHead key={h.key}>{h.label}</TableHead>)}
             </TableRow>
             </TableHeader>
             <TableBody>
             {paginatedSubmissions.length > 0 ? (
-                paginatedSubmissions.map((s, i) => (
+                paginatedSubmissions.map((s) => (
                 <TableRow key={s._idx}>
-                    <TableCell>{s.submissionDate}</TableCell>
-                    <TableCell>{s.name}</TableCell>
-                    <TableCell>{s.email}</TableCell>
-                    <TableCell>{s.phone}</TableCell>
-                    <TableCell style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{s.message}</TableCell>
+                  {headers.map(h => (
+                    <TableCell key={h.key} style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                      {(s as any)[h.key] || 'N/A'}
+                    </TableCell>
+                  ))}
                 </TableRow>
                 ))
             ) : (
                 <TableRow>
-                <TableCell colSpan={5} className="text-center h-24">
+                <TableCell colSpan={colSpan} className="text-center h-24">
                     {submissions.length === 0 ? "No submissions yet." : "No results found."}
                 </TableCell>
                 </TableRow>

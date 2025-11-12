@@ -31,11 +31,10 @@ async function getSubmissions() {
         const parsed = Papa.parse(fileContent, {
             header: true,
             skipEmptyLines: true,
-            newline: "" // Automatically detect newline character
         });
 
         // Clean up data
-        const cleanedData = parsed.data.map((row: any) => {
+        let cleanedData = parsed.data.map((row: any) => {
             if (row.message && !row.submissionDate) {
                 // This is for old data that might have the timestamp in the message
                 const match = row.message.match(/(.*)(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z)$/s);
@@ -47,8 +46,16 @@ async function getSubmissions() {
                     };
                 }
             }
-            return row;
-        });
+            if(row.submissionDate) {
+                return row;
+            }
+            return null;
+        }).filter(Boolean);
+
+
+        if (!Array.isArray(cleanedData)) {
+            cleanedData = [];
+        }
 
         return cleanedData.reverse();
     } catch (error) {

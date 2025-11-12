@@ -159,14 +159,14 @@ export default function ContactPage() {
                                     <div className="bg-primary/10 p-3 rounded-full"><MapPin className="h-6 w-6 text-primary" /></div>
                                     <div>
                                         <h4 className="font-semibold">Our Address</h4>
-                                        <p className="text-muted-foreground">123 Health St, Wellness City, 90210</p>
+                                        <p className="text-muted-foreground">Shahin Bagh, Jamia Nagar, Okhla, New Delhi 110025</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
                                 <div className="bg-primary/10 p-3 rounded-full"><Phone className="h-6 w-6 text-primary" /></div>
                                     <div>
                                         <h4 className="font-semibold">Phone</h4>
-                                        <p className="text-muted-foreground">+1 (234) 567-890</p>
+                                        <p className="text-muted-foreground">+91 72890 01150</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
@@ -180,7 +180,7 @@ export default function ContactPage() {
                         </Card>
                         <div className="rounded-lg overflow-hidden shadow-lg h-80">
                             <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.3059495444!2d-74.25986549999999!3d40.6971494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1680081324785!5m2!1sen!2sin"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8392319293!2d77.06889754726562!3d28.5272803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x37205b715389640!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1680081324785!5m2!1sen!2sin"
                                 width="100%"
                                 height="100%"
                                 style={{ border: 0 }}

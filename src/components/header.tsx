@@ -31,7 +31,7 @@ export function Header() {
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1">
               <Phone size={14} />
-              <span>+1 (234) 567-890</span>
+              <span>+91 72890 01150</span>
             </div>
             <div className="hidden md:flex items-center gap-1">
               <Mail size={14} />
@@ -40,7 +40,7 @@ export function Header() {
           </div>
           <div className="hidden md:flex items-center gap-1">
             <MapPin size={14} />
-            <span>123 Health St, Wellness City</span>
+            <span>Shahin Bagh, Jamia Nagar, Okhla, New Delhi 110025</span>
           </div>
         </div>
       </div>

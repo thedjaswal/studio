@@ -23,8 +23,10 @@ const PageBanner = ({ title, description }: { title: string; description: string
     </section>
   );
 
-// Entry IDs from your Google Form
+// The action URL for your Google Form
 const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/formResponse";
+
+// The 'name' attributes for your form fields, taken from the Google Form
 const NAME_ID = "entry.2005620554";
 const EMAIL_ID = "entry.1045781291";
 const PHONE_ID = "entry.1166974658";
@@ -39,8 +41,7 @@ export default function ContactPage() {
         setIsSubmitting(true);
         
         const form = event.currentTarget;
-        const formData = new FormData(form);
-
+        
         // This hidden iframe is a trick to submit the form without navigating away
         const iframe = document.createElement("iframe");
         iframe.name = "hidden_iframe";
@@ -48,9 +49,13 @@ export default function ContactPage() {
         document.body.appendChild(iframe);
 
         form.target = iframe.name;
+        
+        // Now we can submit the form
         form.submit();
 
-        // Give Google a moment to process, then show success message
+        // We can't know for sure if it was successful due to cross-origin policies,
+        // but we can assume it was and give the user feedback.
+        // We'll wait a moment to allow the submission to process.
         setTimeout(() => {
             setIsSubmitting(false);
             toast({

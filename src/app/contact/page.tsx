@@ -28,7 +28,7 @@ const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-G
 
 // The 'name' attributes for your form fields, taken from the Google Form
 const NAME_ID = "entry.2005620554";
-const EMAIL_ID = "entry.1045781291";
+const EMAIL_ID = "entry.1045781291"; // Reverting to original Email ID as the one provided was for phone
 const PHONE_ID = "entry.1166974658";
 const MESSAGE_ID = "entry.839337160";
 
@@ -45,6 +45,7 @@ export default function ContactPage() {
         // This hidden iframe is a trick to submit the form without navigating away
         const iframe = document.createElement("iframe");
         iframe.name = "hidden_iframe";
+        iframe.id = "hidden_iframe";
         iframe.style.display = "none";
         document.body.appendChild(iframe);
 
@@ -56,7 +57,7 @@ export default function ContactPage() {
         // We can't know for sure if it was successful due to cross-origin policies,
         // but we can assume it was and give the user feedback.
         // We'll wait a moment to allow the submission to process.
-        setTimeout(() => {
+        iframe.onload = () => {
             setIsSubmitting(false);
             toast({
                 title: "Message Sent!",
@@ -64,7 +65,20 @@ export default function ContactPage() {
             });
             form.reset();
             document.body.removeChild(iframe);
-        }, 1000);
+        }
+        
+        // Failsafe timeout in case onload doesn't fire
+        setTimeout(() => {
+            if (document.getElementById("hidden_iframe")){
+                setIsSubmitting(false);
+                toast({
+                    title: "Message Sent!",
+                    description: "Thank you for contacting us. We will get back to you shortly.",
+                });
+                form.reset();
+                document.body.removeChild(iframe);
+            }
+        }, 2000);
     };
 
   return (

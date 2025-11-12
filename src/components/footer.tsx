@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -11,11 +12,12 @@ const socialLinks = [
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
-  { href: "/doctors", label: "Team" },
+  { href: "/doctors", label: "Doctors" },
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact Us" },
+  { href: "/admin", label: "Admin" },
 ];
 
 const serviceLinks = [

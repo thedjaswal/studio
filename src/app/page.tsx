@@ -117,6 +117,29 @@ const whyChooseUs = [
         title: "Advanced Technology",
         description: "We utilize the latest medical technology for accurate diagnosis and effective treatment."
     }
+];
+
+const numbers = [
+    {
+        value: "100%",
+        label: "Of our doctors are Expert in their field of medical science",
+        isPrimary: false
+    },
+    {
+        value: "88%",
+        label: "of medical visas are processed smoothly with our assistance.",
+        isPrimary: true
+    },
+    {
+        value: "95%",
+        label: "Of our patients have done successful treatment",
+        isPrimary: false
+    },
+    {
+        value: "93%",
+        label: "of patients receive timely treatment without long waiting periods.",
+        isPrimary: true
+    }
 ]
 
 export default function Home() {
@@ -129,6 +152,7 @@ export default function Home() {
       <WelcomeSection welcomeImage={welcomeImage} />
       <ServicesSection />
       <WhyChooseUsSection />
+      <NumbersSection />
       <TestimonialsSection />
       <TeamSection />
     </div>
@@ -271,9 +295,48 @@ function WhyChooseUsSection() {
     );
 }
 
-function TestimonialsSection() {
+function NumbersSection() {
     return (
         <section className="py-16 md:py-24">
+            <div className="container mx-auto px-4">
+                <div className="text-center mb-12 animate-fade-in-down">
+                    <div className="flex items-center justify-center gap-2">
+                        <Stethoscope className="h-6 w-6 text-primary"/>
+                        <p className="font-semibold text-primary">Our Numbers</p>
+                    </div>
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground mt-2">
+                        The Numbers Are Proofs Of Our Excellence In Health
+                    </h2>
+                    <p className="mt-4 text-muted-foreground max-w-3xl mx-auto">
+                        Our success is demonstrated in excellent patient outcomes, cutting-edge treatments, and an increasing number of happy international patients.
+                    </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-0">
+                    {numbers.map((item, index) => (
+                        <div 
+                            key={index}
+                            className={`flex flex-col items-center justify-center text-center rounded-full animate-fade-in-up
+                            ${
+                                item.isPrimary 
+                                    ? 'bg-primary/80 text-primary-foreground h-64 w-64 p-8 shadow-lg' 
+                                    : 'border-2 border-primary/50 border-dashed h-56 w-56 p-4'
+                            }
+                            ${index > 0 ? 'lg:-ml-8' : ''}`}
+                            style={{animationDelay: `${index * 150}ms`}}
+                        >
+                           <h3 className="text-5xl font-bold font-headline">{item.value}</h3>
+                           <p className={`mt-2 ${item.isPrimary ? 'text-sm' : 'text-sm text-muted-foreground'}`}>{item.label}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function TestimonialsSection() {
+    return (
+        <section className="py-16 md:py-24 bg-card">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12 animate-fade-in-down">
                     <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
@@ -322,7 +385,7 @@ function TestimonialsSection() {
 
 function TeamSection() {
   return (
-    <section className="py-16 md:py-24 bg-card">
+    <section className="py-16 md:py-24">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in-down">
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground">

@@ -17,7 +17,6 @@ const quickLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact Us" },
-  { href: "/admin", label: "Admin" },
 ];
 
 const serviceLinks = [

@@ -10,10 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { useFirebase } from "@/firebase";
-import { collection } from "firebase/firestore";
-import { addDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { useState } from "react";
 
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
@@ -35,9 +33,16 @@ const formSchema = z.object({
     message: z.string().min(10, { message: "Message must be at least 10 characters." }),
 });
 
+// Entry IDs from your Google Form
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/formResponse";
+const NAME_ID = "entry.2005620554";
+const EMAIL_ID = "entry.1045781291";
+const PHONE_ID = "entry.1166974658";
+const MESSAGE_ID = "entry.839337160";
+
 export default function ContactPage() {
   const { toast } = useToast();
-  const { firestore } = useFirebase();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,26 +54,37 @@ export default function ContactPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!firestore) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    const formData = new FormData();
+    formData.append(NAME_ID, values.name);
+    formData.append(EMAIL_ID, values.email);
+    formData.append(PHONE_ID, values.phoneNumber || "");
+    formData.append(MESSAGE_ID, values.message);
+
+    try {
+        await fetch(GOOGLE_FORM_URL, {
+            method: "POST",
+            body: formData,
+            mode: "no-cors", // Important: Google Forms doesn't support CORS, so we can't see the response
+        });
+        
+        toast({
+            title: "Message Sent!",
+            description: "Thank you for contacting us. We have received your message.",
+        });
+        form.reset();
+
+    } catch (error) {
+        console.error("Error submitting to Google Form:", error);
         toast({
             variant: "destructive",
-            title: "Error",
-            description: "Database not available. Please try again later.",
+            title: "Uh oh! Something went wrong.",
+            description: "There was a problem sending your message. Please try again later.",
         });
-        return;
+    } finally {
+        setIsSubmitting(false);
     }
-    const contactRequestsCollection = collection(firestore, "contactRequests");
-    addDocumentNonBlocking(contactRequestsCollection, {
-        ...values,
-        submissionDate: new Date().toISOString(),
-    });
-    
-    toast({
-        title: "Message Sent!",
-        description: "Thank you for contacting us. We will get back to you shortly.",
-    });
-    form.reset();
   }
 
 
@@ -140,8 +156,8 @@ export default function ContactPage() {
                                             </FormItem>
                                         )}
                                     />
-                                    <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-                                        {form.formState.isSubmitting ? "Sending..." : "Send Message"}
+                                    <Button type="submit" className="w-full" disabled={isSubmitting}>
+                                        {isSubmitting ? "Sending..." : "Send Message"}
                                     </Button>
                                 </form>
                            </Form>

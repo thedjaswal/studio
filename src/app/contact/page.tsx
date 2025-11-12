@@ -1,8 +1,7 @@
 
 "use client";
 
-import { useFormState } from "react-dom";
-import { useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,7 +35,7 @@ function SubmitButton() {
 export default function ContactPage() {
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
-    const [state, formAction] = useFormState(submitContactForm, { message: "" });
+    const [state, formAction] = useActionState(submitContactForm, { message: "" });
 
     useEffect(() => {
         if (state.message === "success") {
@@ -45,7 +44,7 @@ export default function ContactPage() {
                 description: "Thank you for contacting us. We will get back to you shortly.",
             });
             formRef.current?.reset();
-        } else if (state.message) {
+        } else if (state.message && state.message !== "") {
             toast({
                 title: "Error",
                 description: "Something went wrong. Please try again.",

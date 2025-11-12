@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -11,6 +13,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { doctors as team } from "@/lib/doctors";
 import {
   HeartPulse,
   Stethoscope,
@@ -22,6 +25,7 @@ import {
   Baby,
   Bone,
 } from "lucide-react";
+import { Counter } from "@/components/counter";
 
 const services = [
   {
@@ -83,24 +87,6 @@ const testimonials = [
   },
 ];
 
-const team = [
-  {
-    name: "Dr. Emily Carter",
-    specialty: "Chief Medical Officer",
-    image: PlaceHolderImages.find(p => p.id === "doctor-1"),
-  },
-  {
-    name: "Dr. Ben Adams",
-    specialty: "Head of Cardiology",
-    image: PlaceHolderImages.find(p => p.id === "doctor-2"),
-  },
-  {
-    name: "Dr. Olivia Chen",
-    specialty: "Lead Pediatrician",
-    image: PlaceHolderImages.find(p => p.id === "doctor-3"),
-  },
-];
-
 const whyChooseUs = [
     {
         icon: ShieldCheck,
@@ -121,24 +107,28 @@ const whyChooseUs = [
 
 const numbers = [
     {
-        value: "100%",
+        value: 100,
         label: "Of our doctors are Expert in their field of medical science",
-        isPrimary: false
+        isPrimary: false,
+        suffix: "%"
     },
     {
-        value: "88%",
+        value: 88,
         label: "of medical visas are processed smoothly with our assistance.",
-        isPrimary: true
+        isPrimary: true,
+        suffix: "%"
     },
     {
-        value: "95%",
+        value: 95,
         label: "Of our patients have done successful treatment",
-        isPrimary: false
+        isPrimary: false,
+        suffix: "%"
     },
     {
-        value: "93%",
+        value: 93,
         label: "of patients receive timely treatment without long waiting periods.",
-        isPrimary: true
+        isPrimary: true,
+        suffix: "%"
     }
 ]
 
@@ -168,7 +158,7 @@ function HeroSection({ heroImage }: { heroImage: any }) {
           alt={heroImage.description}
           data-ai-hint={heroImage.imageHint}
           fill
-          className="object-cover object-center"
+          className="object-cover object-center rounded-lg"
           priority
         />
       )}
@@ -323,7 +313,10 @@ function NumbersSection() {
                             }
                             ${index > 0 ? 'lg:-ml-8' : ''}`}
                         >
-                           <h3 className="text-5xl font-bold font-headline">{item.value}</h3>
+                           <h3 className="text-5xl font-bold font-headline">
+                             <Counter to={item.value} />
+                             {item.suffix}
+                           </h3>
                            <p className={`mt-2 ${item.isPrimary ? 'text-sm' : 'text-sm text-muted-foreground'}`}>{item.label}</p>
                         </div>
                     ))}
@@ -395,24 +388,33 @@ function TeamSection() {
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {team.map((member, index) => (
-            <Card key={index} className="overflow-hidden text-center rounded-lg">
-              {member.image && (
-                <Image
-                    src={member.image.imageUrl}
-                    alt={member.image.description}
-                    data-ai-hint={member.image.imageHint}
-                    width={400}
-                    height={400}
-                    className="w-full h-64 object-cover object-top"
-                />
-              )}
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-foreground">{member.name}</h3>
-                <p className="text-primary">{member.specialty}</p>
-              </CardContent>
+          {team.slice(0, 3).map((member) => (
+            <Card key={member.id} className="overflow-hidden text-center rounded-lg group">
+              <Link href={`/doctors/${member.id}`}>
+                <div className="overflow-hidden rounded-t-lg">
+                  {member.images.primary && (
+                    <Image
+                        src={member.images.primary.imageUrl}
+                        alt={member.images.primary.description}
+                        data-ai-hint={member.images.primary.imageHint}
+                        width={400}
+                        height={400}
+                        className="w-full h-64 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    />
+                  )}
+                </div>
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-foreground">{member.name}</h3>
+                  <p className="text-primary">{member.specialty}</p>
+                </CardContent>
+              </Link>
             </Card>
           ))}
+        </div>
+        <div className="text-center mt-12">
+            <Button asChild size="lg" variant="outline">
+                <Link href="/doctors">View All Doctors</Link>
+            </Button>
         </div>
       </div>
     </section>

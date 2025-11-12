@@ -31,6 +31,7 @@ async function getSubmissions() {
         const parsed = Papa.parse(fileContent, {
             header: true,
             skipEmptyLines: true,
+            newline: "" // Automatically detect newline character
         });
         return parsed.data.reverse();
     } catch (error) {

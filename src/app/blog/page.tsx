@@ -62,9 +62,9 @@ export default function BlogPage() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogPosts.map((post, index) => (
-              <Card key={post.id} className="flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
+              <Card key={post.id} className="flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 animate-fade-in-up rounded-lg" style={{animationDelay: `${index * 150}ms`}}>
                 {post.image && (
-                  <div className="aspect-video relative">
+                  <div className="aspect-video relative overflow-hidden rounded-t-lg">
                     <Image
                       src={post.image.imageUrl}
                       alt={post.image.description}

@@ -244,7 +244,7 @@ function ServicesSection() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.slice(0, 3).map((service, index) => (
-            <Card key={index} className="text-center hover:shadow-xl transition-shadow duration-300 animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
+            <Card key={index} className="text-center hover:shadow-xl transition-shadow duration-300 animate-fade-in-up rounded-lg" style={{animationDelay: `${index * 150}ms`}}>
               <CardHeader>
                 <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center">
                   <service.icon className="h-8 w-8 text-primary" />
@@ -315,7 +315,7 @@ function NumbersSection() {
                     {numbers.map((item, index) => (
                         <div 
                             key={index}
-                            className={`flex flex-col items-center justify-center text-center rounded-full animate-fade-in-up
+                            className={`flex flex-col items-center justify-center text-center rounded-full animate-fade-in-up transition-transform duration-300 hover:scale-110
                             ${
                                 item.isPrimary 
                                     ? 'bg-primary/80 text-primary-foreground h-64 w-64 p-8 shadow-lg' 
@@ -356,7 +356,7 @@ function TestimonialsSection() {
                         {testimonials.map((testimonial, index) => (
                             <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                                 <div className="p-1 h-full">
-                                    <Card className="flex flex-col justify-between h-full">
+                                    <Card className="flex flex-col justify-between h-full rounded-lg">
                                         <CardContent className="pt-6">
                                             <p className="text-muted-foreground italic">"{testimonial.quote}"</p>
                                         </CardContent>
@@ -397,7 +397,7 @@ function TeamSection() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {team.map((member, index) => (
-            <Card key={index} className="overflow-hidden text-center animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
+            <Card key={index} className="overflow-hidden text-center animate-fade-in-up rounded-lg" style={{animationDelay: `${index * 150}ms`}}>
               {member.image && (
                 <Image
                     src={member.image.imageUrl}

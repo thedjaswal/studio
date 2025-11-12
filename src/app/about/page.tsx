@@ -113,7 +113,7 @@ export default function AboutPage() {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {coreValues.map((value, index) => (
-                <Card key={index} className="text-center hover:shadow-xl transition-shadow duration-300 animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
+                <Card key={index} className="text-center hover:shadow-xl transition-shadow duration-300 animate-fade-in-up rounded-lg" style={{animationDelay: `${index * 150}ms`}}>
                     <CardHeader>
                         <div className="mx-auto bg-primary/10 rounded-full h-20 w-20 flex items-center justify-center">
                             <value.icon className="h-10 w-10 text-primary" />

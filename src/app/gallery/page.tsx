@@ -38,7 +38,7 @@ export default function GalleryPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {galleryImages.map((image, index) => (
               image && (
-                <Card key={index} className="overflow-hidden group animate-fade-in-up" style={{animationDelay: `${index * 100}ms`}}>
+                <Card key={index} className="overflow-hidden group animate-fade-in-up rounded-lg" style={{animationDelay: `${index * 100}ms`}}>
                   <CardContent className="p-0">
                     <div className="aspect-square relative">
                         <Image

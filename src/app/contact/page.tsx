@@ -1,14 +1,16 @@
 
 "use client";
 
+import { useFormState } from "react-dom";
+import { useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { FormEvent, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { submitContactForm } from "@/app/contact/actions";
 
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
@@ -23,38 +25,37 @@ const PageBanner = ({ title, description }: { title: string; description: string
     </section>
   );
 
-// The action URL for your Google Form
-const GOOGLE_FORM_URL = "https://docs.google.com/forms/u/0/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/formResponse";
-
-// The 'name' attributes for your form fields, taken from the Google Form
-const NAME_ID = "entry.2005620554";
-const EMAIL_ID = "entry.1045781291";
-const PHONE_ID = "entry.1166974658";
-const MESSAGE_ID = "entry.839337160";
+function SubmitButton() {
+    return (
+        <Button type="submit" className="w-full">
+            Send Message
+        </Button>
+    );
+}
 
 export default function ContactPage() {
     const { toast } = useToast();
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    const formRef = useRef<HTMLFormElement>(null);
+    const [state, formAction] = useFormState(submitContactForm, { message: "" });
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-        // We don't preventDefault, we let the form submit to the iframe
-        setIsSubmitting(true);
-        
-        // After a short delay, we assume the submission was successful
-        // and provide feedback to the user.
-        setTimeout(() => {
-            setIsSubmitting(false);
+    useEffect(() => {
+        if (state.message === "success") {
             toast({
                 title: "Message Sent!",
                 description: "Thank you for contacting us. We will get back to you shortly.",
             });
-            (event.target as HTMLFormElement).reset();
-        }, 1500); // 1.5 second delay
-    };
+            formRef.current?.reset();
+        } else if (state.message) {
+            toast({
+                title: "Error",
+                description: "Something went wrong. Please try again.",
+                variant: "destructive",
+            });
+        }
+    }, [state, toast]);
 
   return (
     <div>
-        <iframe name="hidden_iframe" id="hidden_iframe" style={{display: 'none'}}></iframe>
         <PageBanner
             title="Contact Us"
             description="We're here to help. Reach out to us with any questions or to schedule an appointment."
@@ -68,31 +69,27 @@ export default function ContactPage() {
                         </CardHeader>
                         <CardContent>
                            <form 
-                                action={GOOGLE_FORM_URL}
-                                method="POST"
-                                target="hidden_iframe"
-                                onSubmit={handleSubmit}
+                                ref={formRef}
+                                action={formAction}
                                 className="space-y-6"
                            >
                                 <div className="space-y-2">
                                     <Label htmlFor="name">Full Name</Label>
-                                    <Input id="name" name={NAME_ID} placeholder="John Doe" required />
+                                    <Input id="name" name="name" placeholder="John Doe" required />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="email">Email Address</Label>
-                                    <Input id="email" name={EMAIL_ID} type="email" placeholder="you@example.com" required />
+                                    <Input id="email" name="email" type="email" placeholder="you@example.com" required />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="phone">Phone Number (Optional)</Label>
-                                    <Input id="phone" name={PHONE_ID} placeholder="+1 (234) 567-890" />
+                                    <Input id="phone" name="phone" placeholder="+1 (234) 567-890" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="message">Message</Label>
-                                    <Textarea id="message" name={MESSAGE_ID} placeholder="How can we help you today?" rows={5} required />
+                                    <Textarea id="message" name="message" placeholder="How can we help you today?" rows={5} required />
                                 </div>
-                                <Button type="submit" className="w-full" disabled={isSubmitting}>
-                                    {isSubmitting ? "Sending..." : "Send Message"}
-                                </Button>
+                               <SubmitButton />
                            </form>
                         </CardContent>
                     </Card>

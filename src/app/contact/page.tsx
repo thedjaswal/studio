@@ -1,17 +1,14 @@
 
 "use client";
 
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
+import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
@@ -26,13 +23,6 @@ const PageBanner = ({ title, description }: { title: string; description: string
     </section>
   );
 
-const formSchema = z.object({
-    name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-    email: z.string().email({ message: "Please enter a valid email address." }),
-    phoneNumber: z.string().optional(),
-    message: z.string().min(10, { message: "Message must be at least 10 characters." }),
-});
-
 // Entry IDs from your Google Form
 const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/formResponse";
 const NAME_ID = "entry.2005620554";
@@ -41,52 +31,36 @@ const PHONE_ID = "entry.1166974658";
 const MESSAGE_ID = "entry.839337160";
 
 export default function ContactPage() {
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+    const { toast } = useToast();
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phoneNumber: "",
-      message: "",
-    },
-  });
-
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsSubmitting(true);
-    const formData = new FormData();
-    formData.append(NAME_ID, values.name);
-    formData.append(EMAIL_ID, values.email);
-    formData.append(PHONE_ID, values.phoneNumber || "");
-    formData.append(MESSAGE_ID, values.message);
-
-    try {
-        await fetch(GOOGLE_FORM_URL, {
-            method: "POST",
-            body: formData,
-            mode: "no-cors", // Important: Google Forms doesn't support CORS, so we can't see the response
-        });
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        setIsSubmitting(true);
         
-        toast({
-            title: "Message Sent!",
-            description: "Thank you for contacting us. We have received your message.",
-        });
-        form.reset();
+        const form = event.currentTarget;
+        const formData = new FormData(form);
 
-    } catch (error) {
-        console.error("Error submitting to Google Form:", error);
-        toast({
-            variant: "destructive",
-            title: "Uh oh! Something went wrong.",
-            description: "There was a problem sending your message. Please try again later.",
-        });
-    } finally {
-        setIsSubmitting(false);
-    }
-  }
+        // This hidden iframe is a trick to submit the form without navigating away
+        const iframe = document.createElement("iframe");
+        iframe.name = "hidden_iframe";
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
 
+        form.target = iframe.name;
+        form.submit();
+
+        // Give Google a moment to process, then show success message
+        setTimeout(() => {
+            setIsSubmitting(false);
+            toast({
+                title: "Message Sent!",
+                description: "Thank you for contacting us. We will get back to you shortly.",
+            });
+            form.reset();
+            document.body.removeChild(iframe);
+        }, 1000);
+    };
 
   return (
     <div>
@@ -102,65 +76,32 @@ export default function ContactPage() {
                             <CardTitle>Send us a Message</CardTitle>
                         </CardHeader>
                         <CardContent>
-                           <Form {...form}>
-                                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                                    <FormField
-                                        control={form.control}
-                                        name="name"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel>Full Name</FormLabel>
-                                                <FormControl>
-                                                    <Input placeholder="John Doe" {...field} />
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="email"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel>Email Address</FormLabel>
-                                                <FormControl>
-                                                    <Input placeholder="you@example.com" {...field} />
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                     <FormField
-                                        control={form.control}
-                                        name="phoneNumber"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel>Phone Number (Optional)</FormLabel>
-                                                <FormControl>
-                                                    <Input placeholder="+1 (234) 567-890" {...field} />
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="message"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel>Message</FormLabel>
-                                                <FormControl>
-                                                    <Textarea placeholder="How can we help you today?" {...field} rows={5}/>
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <Button type="submit" className="w-full" disabled={isSubmitting}>
-                                        {isSubmitting ? "Sending..." : "Send Message"}
-                                    </Button>
-                                </form>
-                           </Form>
+                           <form 
+                                action={GOOGLE_FORM_URL}
+                                method="POST"
+                                onSubmit={handleSubmit}
+                                className="space-y-6"
+                           >
+                                <div className="space-y-2">
+                                    <Label htmlFor="name">Full Name</Label>
+                                    <Input id="name" name={NAME_ID} placeholder="John Doe" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="email">Email Address</Label>
+                                    <Input id="email" name={EMAIL_ID} type="email" placeholder="you@example.com" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="phone">Phone Number (Optional)</Label>
+                                    <Input id="phone" name={PHONE_ID} placeholder="+1 (234) 567-890" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="message">Message</Label>
+                                    <Textarea id="message" name={MESSAGE_ID} placeholder="How can we help you today?" rows={5} required />
+                                </div>
+                                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                                    {isSubmitting ? "Sending..." : "Send Message"}
+                                </Button>
+                           </form>
                         </CardContent>
                     </Card>
 

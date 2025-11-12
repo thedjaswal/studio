@@ -1,0 +1,41 @@
+/**
+ * @file Firestore Security Rules for Contact Requests
+ * @core Philosophy: This ruleset allows public reads but restricts write access to only authenticated users.
+ * @data Structure: Contact requests are stored in the /contactRequests/{contactRequestId} collection.
+ * @key Security Decisions:
+ *   - Public Read: Allows anyone to read contact requests.
+ *   - Authenticated Writes: Restricts creation, updates, and deletion of contact requests to authenticated users only.
+ *   - No data validation beyond requiring authentication for write operations to maximize rapid prototyping.
+ *   - No user listing is allowed.
+ * @denormalization for Authorization: No denormalization is needed as there are no role-based access control or complex authorization requirements.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows public read access to contact requests and restricts write access to authenticated users.
+     * @path /contactRequests/{contactRequestId}
+     * @allow (get, list): Any user can read contact requests.
+     * @allow (create): Any authenticated user can create a contact request.
+     * @deny (create): An unauthenticated user cannot create a contact request.
+     * @deny (update, delete): Only authenticated users can update or delete contact requests, enforced by the isSignedIn() function.
+     * @principle Allows public reads and restricts writes to authenticated users.
+     */
+    match /contactRequests/{contactRequestId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    // --- Helper Functions ---
+    /**
+     * @description Checks if the user is signed in.
+     * @return True if the user is authenticated, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+  }
+}

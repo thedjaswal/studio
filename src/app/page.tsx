@@ -27,7 +27,6 @@ import {
   Bone,
 } from "lucide-react";
 import { Counter } from "@/components/counter";
-import { AppointmentModalTrigger } from "@/components/appointment-modal";
 
 const services = [
   {
@@ -176,9 +175,6 @@ function HeroSection({ heroImage }: { heroImage: any }) {
           <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
             <Link href="/services">Learn More</Link>
           </Button>
-          <AppointmentModalTrigger asChild>
-            <Button size="lg" variant="secondary">Make an Appointment</Button>
-          </AppointmentModalTrigger>
         </div>
       </div>
     </section>

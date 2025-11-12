@@ -47,11 +47,11 @@ async function getSubmissions() {
     const cleaned = rows
       .map((row: any) => {
         // Normalize keys and guard against missing fields
-        const timestamp = row.timestamp || null;
-        const name = (row.name || '').toString().trim();
-        const email = (row.email || '').toString().trim();
-        const phone = (row.phone || '').toString().trim();
-        const message = (row.message || '').toString().trim();
+        const timestamp = row.timestamp || row.Timestamp || row.time || null;
+        const name = (row.name || row.Name || '').toString().trim();
+        const email = (row.email || row.Email || '').toString().trim();
+        const phone = (row.phone || row.Phone || '').toString().trim();
+        const message = (row.message || row.Message || '').toString().trim();
 
         if (!timestamp) return null; // skip rows without timestamp
 
@@ -61,7 +61,8 @@ async function getSubmissions() {
           const dt = new Date(timestamp);
           if (!isNaN(dt.getTime())) {
             // produce YYYY-MM-DD HH:MM:SS in UTC
-            submissionDate = dt.toISOString().replace('T', ' ').split('.')[0];
+            const iso = dt.toISOString().replace('T', ' ').split('.')[0];
+            submissionDate = iso; // example: 2025-11-12 10:57:39
           }
         } catch (e) {
           submissionDate = String(timestamp);

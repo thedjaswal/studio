@@ -33,7 +33,24 @@ async function getSubmissions() {
             skipEmptyLines: true,
             newline: "" // Automatically detect newline character
         });
-        return parsed.data.reverse();
+
+        // Clean up data
+        const cleanedData = parsed.data.map((row: any) => {
+            if (row.message && !row.submissionDate) {
+                // This is for old data that might have the timestamp in the message
+                const match = row.message.match(/(.*)(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z)$/s);
+                if (match) {
+                    return {
+                        ...row,
+                        message: match[1].trim(),
+                        submissionDate: new Date(match[2]).toISOString().split('T')[0]
+                    };
+                }
+            }
+            return row;
+        });
+
+        return cleanedData.reverse();
     } catch (error) {
         console.error("Failed to read submissions file:", error);
         return [];
@@ -65,7 +82,7 @@ export default async function AdminPage() {
                             {submissions.length > 0 ? (
                                 submissions.map((submission: any, index: number) => (
                                     <TableRow key={index}>
-                                        <TableCell>{submission.submissionDate}</TableCell>
+                                        <TableCell>{submission.submissionDate || 'N/A'}</TableCell>
                                         <TableCell>{submission.name}</TableCell>
                                         <TableCell>{submission.email}</TableCell>
                                         <TableCell>{submission.phone || 'N/A'}</TableCell>

@@ -150,13 +150,13 @@ function HeroSection({ heroImage }: { heroImage: any }) {
       )}
       <div className="absolute inset-0 bg-black/50" />
       <div className="relative z-10 text-white px-4">
-        <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tight">
+        <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tight animate-fade-in-down">
           Your Health, Our Priority
         </h1>
-        <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl">
+        <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl animate-fade-in-up">
           Providing compassionate and comprehensive healthcare for you and your family.
         </p>
-        <div className="mt-8 flex justify-center gap-4">
+        <div className="mt-8 flex justify-center gap-4 animate-fade-in-up" style={{animationDelay: '300ms'}}>
           <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
             <Link href="/services">Learn More</Link>
           </Button>
@@ -174,7 +174,7 @@ function WelcomeSection({ welcomeImage }: { welcomeImage: any }) {
     <section className="py-16 md:py-24 bg-card">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="rounded-lg overflow-hidden shadow-lg">
+          <div className="rounded-lg overflow-hidden shadow-lg animate-fade-in-right">
             {welcomeImage && (
                 <Image
                     src={welcomeImage.imageUrl}
@@ -182,11 +182,11 @@ function WelcomeSection({ welcomeImage }: { welcomeImage: any }) {
                     data-ai-hint={welcomeImage.imageHint}
                     width={600}
                     height={800}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover rounded-lg"
                 />
             )}
           </div>
-          <div>
+          <div className="animate-fade-in-left">
             <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
               Welcome to LifeCarest
             </h2>
@@ -210,7 +210,7 @@ function ServicesSection() {
   return (
     <section className="py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 animate-fade-in-down">
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
             Our Services
           </h2>
@@ -220,7 +220,7 @@ function ServicesSection() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.slice(0, 3).map((service, index) => (
-            <Card key={index} className="text-center hover:shadow-xl transition-shadow duration-300">
+            <Card key={index} className="text-center hover:shadow-xl transition-shadow duration-300 animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
               <CardHeader>
                 <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center">
                   <service.icon className="h-8 w-8 text-primary" />
@@ -233,7 +233,7 @@ function ServicesSection() {
             </Card>
           ))}
         </div>
-        <div className="text-center mt-12">
+        <div className="text-center mt-12 animate-fade-in-up">
             <Button asChild size="lg" variant="outline">
                 <Link href="/services">View All Services</Link>
             </Button>
@@ -247,7 +247,7 @@ function WhyChooseUsSection() {
     return (
         <section className="py-16 md:py-24 bg-card">
             <div className="container mx-auto px-4">
-                <div className="text-center mb-12">
+                <div className="text-center mb-12 animate-fade-in-down">
                     <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
                         Why Choose Us?
                     </h2>
@@ -257,7 +257,7 @@ function WhyChooseUsSection() {
                 </div>
                 <div className="grid md:grid-cols-3 gap-8">
                     {whyChooseUs.map((item, index) => (
-                        <div key={index} className="flex flex-col items-center text-center p-6">
+                        <div key={index} className="flex flex-col items-center text-center p-6 animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
                             <div className="bg-primary/10 rounded-full h-20 w-20 flex items-center justify-center mb-4">
                                 <item.icon className="h-10 w-10 text-primary" />
                             </div>
@@ -275,7 +275,7 @@ function TestimonialsSection() {
     return (
         <section className="py-16 md:py-24">
             <div className="container mx-auto px-4">
-                <div className="text-center mb-12">
+                <div className="text-center mb-12 animate-fade-in-down">
                     <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
                         What Our Patients Say
                     </h2>
@@ -287,7 +287,7 @@ function TestimonialsSection() {
                     opts={{
                         align: "start",
                     }}
-                    className="w-full"
+                    className="w-full animate-fade-in-up"
                 >
                     <CarouselContent>
                         {testimonials.map((testimonial, index) => (
@@ -324,7 +324,7 @@ function TeamSection() {
   return (
     <section className="py-16 md:py-24 bg-card">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 animate-fade-in-down">
           <h2 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
             Meet Our Team
           </h2>
@@ -334,7 +334,7 @@ function TeamSection() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {team.map((member, index) => (
-            <Card key={index} className="overflow-hidden text-center">
+            <Card key={index} className="overflow-hidden text-center animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
               {member.image && (
                 <Image
                     src={member.image.imageUrl}

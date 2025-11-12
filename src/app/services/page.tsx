@@ -52,10 +52,10 @@ const services = [
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
   <section className="bg-primary/10 py-20">
     <div className="container mx-auto px-4 text-center">
-      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
+      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline animate-fade-in-down">
         {title}
       </h1>
-      <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+      <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up">
         {description}
       </p>
     </div>
@@ -73,7 +73,7 @@ export default function ServicesPage() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className="flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <Card key={index} className="flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 animate-fade-in-up" style={{animationDelay: `${index * 150}ms`}}>
                 {service.image && (
                   <div className="aspect-video relative">
                     <Image

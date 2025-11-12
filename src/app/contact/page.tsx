@@ -38,10 +38,10 @@ const formSchema = z.object({
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
       <div className="container mx-auto px-4 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline animate-fade-in-down">
           {title}
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up">
           {description}
         </p>
       </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
             <div className="container mx-auto px-4">
                 <div className="grid lg:grid-cols-2 gap-12">
                     {/* Contact Form */}
-                    <Card>
+                    <Card className="animate-fade-in-right">
                         <CardHeader>
                             <CardTitle>Send us a Message</CardTitle>
                         </CardHeader>
@@ -147,7 +147,7 @@ export default function ContactPage() {
                     </Card>
 
                     {/* Contact Info */}
-                    <div className="space-y-8">
+                    <div className="space-y-8 animate-fade-in-left">
                         <Card>
                             <CardHeader>
                                 <CardTitle>Contact Information</CardTitle>
@@ -184,7 +184,7 @@ export default function ContactPage() {
                                 data-ai-hint={mapImage.imageHint}
                                 width={800}
                                 height={600}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover rounded-lg"
                                 />
                             )}
                         </div>

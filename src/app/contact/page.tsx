@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { submitContactForm } from "@/app/contact/actions";
+import { AppointmentModalTrigger } from "@/components/appointment-modal";
 
 const PageBanner = ({ title, description }: { title: string; description: string }) => (
     <section className="bg-primary/10 py-20">
@@ -123,7 +124,17 @@ export default function ContactPage() {
                                 </div>
                             </CardContent>
                         </Card>
-                        
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Schedule an Appointment</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-muted-foreground mb-4">Click the button below to open the appointment request form.</p>
+                                <AppointmentModalTrigger asChild>
+                                    <Button className="w-full">Make an Appointment</Button>
+                                </AppointmentModalTrigger>
+                            </CardContent>
+                        </Card>
                     </div>
                 </div>
             </div>
@@ -131,3 +142,5 @@ export default function ContactPage() {
     </div>
   );
 }
+
+    

@@ -22,13 +22,8 @@ const PageBanner = ({ title, description }: { title: string; description: string
 export default function ContactPage() {
   const mapImage = PlaceHolderImages.find((p) => p.id === "contact-map");
 
-  // To embed your own Google Form:
-  // 1. Create your form in Google Forms.
-  // 2. Click the "Send" button in the top right.
-  // 3. Go to the "<>" (Embed) tab.
-  // 4. Click "Copy" to get the HTML embed code.
-  // 5. Paste the entire <iframe> code here, replacing the placeholder below.
-  const googleFormEmbedCode = '<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc_1J3v-p2-0J_1hJg8gJ1hJg8gJ1hJg8gJ1hJg8gJ1hJg/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>';
+  // This is the embed code for your Google Form.
+  const googleFormEmbedCode = '<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScRMLa-nNhQV-GCzxzuJiPUy5H3vemTYky1rj1AI6PDSyRJHA/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>';
 
 
   return (

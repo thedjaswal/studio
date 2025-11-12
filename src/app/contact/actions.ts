@@ -50,14 +50,15 @@ export async function submitContactForm(prevState: any, formData: FormData) {
         // File doesn't exist, will be created
     }
 
-    const fileExists = fileContent.length > 0;
+    const fileExistsAndHasContent = fileContent.trim().length > 0;
 
     const csvData = Papa.unparse([newSubmission], {
-        header: !fileExists,
+        header: !fileExistsAndHasContent,
         columns: ["timestamp", "name", "email", "phone", "message"]
     });
 
-    await fs.appendFile(submissionsFilePath, (fileExists ? "\n" : "") + csvData);
+    // Append the new CSV data followed by a newline character
+    await fs.appendFile(submissionsFilePath, (fileExistsAndHasContent ? "\n" : "") + csvData);
 
     return { message: "success" };
   } catch (e) {

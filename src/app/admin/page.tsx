@@ -32,7 +32,7 @@ async function getSubmissions() {
             header: true,
             skipEmptyLines: true,
         });
-        return parsed.data;
+        return parsed.data.reverse();
     } catch (error) {
         console.error("Failed to read submissions file:", error);
         return [];

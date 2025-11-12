@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, Phone, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 
@@ -80,14 +80,15 @@ export function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[300px] sm:w-[400px]">
-                <div className="p-4">
-                  <div className="flex justify-between items-center">
-                    <Logo />
-                    <Button variant="ghost" size="icon" onClick={() => setMenuOpen(false)}>
-                      <X className="h-6 w-6" />
-                      <span className="sr-only">Close menu</span>
-                    </Button>
-                  </div>
+                <SheetHeader className="p-4 flex-row justify-between items-center">
+                  <Logo />
+                  <SheetTitle className="sr-only">Menu</SheetTitle>
+                  <Button variant="ghost" size="icon" onClick={() => setMenuOpen(false)}>
+                    <X className="h-6 w-6" />
+                    <span className="sr-only">Close menu</span>
+                  </Button>
+                </SheetHeader>
+                <div className="p-4 pt-0">
                   <nav className="mt-8 flex flex-col gap-6">
                     {navLinks.map((link) => (
                       <Link

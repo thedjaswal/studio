@@ -48,7 +48,7 @@ export default function ContactPage() {
         } else if (state.message && state.message !== "") {
             toast({
                 title: "Error",
-                description: "Something went wrong. Please try again.",
+                description: state.message,
                 variant: "destructive",
             });
         }

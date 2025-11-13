@@ -33,7 +33,8 @@ export async function submitContact(data: {
     const parsed = schema.safeParse(data);
 
     if (!parsed.success) {
-        return { message: "Invalid form data." };
+        const errorMessages = parsed.error.issues.map(issue => issue.message).join(' ');
+        return { message: errorMessages || "Invalid form data." };
     }
 
     const newSubmission = {

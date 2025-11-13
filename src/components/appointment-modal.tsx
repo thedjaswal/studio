@@ -1,14 +1,13 @@
 
 "use client";
 
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
   DialogFooter,
   DialogClose,
 } from "@/components/ui/dialog";
@@ -35,10 +34,9 @@ export function AppointmentModalTrigger({ children, asChild }: { children: React
 }
 
 function SubmitButton() {
-    const [isPending, startTransition] = useTransition();
     return (
-        <Button type="submit" disabled={isPending} className="w-full">
-            {isPending ? "Submitting..." : "Submit Appointment Request"}
+        <Button type="submit" className="w-full">
+            Submit Appointment Request
         </Button>
     );
 }

@@ -5,6 +5,7 @@ import { z } from "zod";
 import fs from "fs/promises";
 import path from "path";
 import Papa from "papaparse";
+import { appendToSheet } from "@/lib/google-sheets";
 
 const schema = z.object({
   name: z.string().min(1, { message: "Name is required." }),
@@ -38,15 +39,23 @@ export async function submitAppointmentForm(prevState: any, formData: FormData) 
     return { message: errorMessages || "Invalid form data." };
   }
 
+  const newSubmission = {
+    ...parsed.data,
+    timestamp: new Date().toISOString(),
+    type: "Appointment",
+  };
+
+  try {
+    // Append to Google Sheet first
+    await appendToSheet(newSubmission);
+  } catch(e) {
+    console.error("Failed to append to Google Sheet", e);
+    // Don't block the user if sheet fails, CSV is the fallback
+  }
+  
   try {
     await ensureDataDirExists();
     
-    const newSubmission = {
-        ...parsed.data,
-        timestamp: new Date().toISOString(),
-        type: "Appointment",
-    };
-
     let fileContent = "";
     try {
         fileContent = await fs.readFile(appointmentsFilePath, 'utf8');

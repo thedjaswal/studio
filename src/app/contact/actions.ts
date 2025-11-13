@@ -24,54 +24,60 @@ async function ensureDataDirExists() {
     }
 }
 
-export async function submitContactForm(prevState: any, formData: FormData) {
-  const parsed = schema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    phone: formData.get("phone"),
-    message: formData.get("message"),
-  });
+export async function submitContact(data: {
+    name: string;
+    email: string;
+    phone?: string;
+    message: string;
+}) {
+    const parsed = schema.safeParse(data);
 
-  if (!parsed.success) {
-    return { message: "Invalid form data." };
-  }
-  
-  const newSubmission = {
-    ...parsed.data,
-    timestamp: new Date().toISOString(),
-    type: "Contact"
-  };
-
-  try {
-    // Append to Google Sheet first
-    await appendToSheet(newSubmission);
-  } catch(e) {
-    console.error("Failed to append to Google Sheet", e);
-    // Don't block the user if sheet fails, CSV is the fallback
-  }
-
-  try {
-    await ensureDataDirExists();
-    
-    let fileContent = "";
-    try {
-        fileContent = await fs.readFile(submissionsFilePath, 'utf8');
-    } catch (e) {
-        // File doesn't exist, will be created
+    if (!parsed.success) {
+        return { message: "Invalid form data." };
     }
 
-    const fileExistsAndHasContent = fileContent.trim().length > 0;
+    const newSubmission = {
+        ...parsed.data,
+        timestamp: new Date().toISOString(),
+        type: "Contact"
+    };
 
-    const csvData = Papa.unparse([newSubmission], {
-        header: !fileExistsAndHasContent,
-        columns: ["timestamp", "name", "email", "phone", "message", "type"]
-    });
+    try {
+        await appendToSheet(newSubmission);
+    } catch (e) {
+        console.error("Failed to append to Google Sheet", e);
+    }
 
-    await fs.appendFile(submissionsFilePath, (fileExistsAndHasContent ? "\n" : "") + csvData);
+    try {
+        await ensureDataDirExists();
+        let fileContent = "";
+        try {
+            fileContent = await fs.readFile(submissionsFilePath, 'utf8');
+        } catch (e) {
+            // File doesn't exist, will be created
+        }
 
-    return { message: "success" };
-  } catch (e) {
-    console.error(e);
-    return { message: "An error occurred while saving the submission." };
-  }
+        const fileExistsAndHasContent = fileContent.trim().length > 0;
+        const csvData = Papa.unparse([newSubmission], {
+            header: !fileExistsAndHasContent,
+            columns: ["timestamp", "name", "email", "phone", "message", "type"]
+        });
+
+        await fs.appendFile(submissionsFilePath, (fileExistsAndHasContent ? "\n" : "") + csvData);
+        return { message: "success" };
+    } catch (e) {
+        console.error(e);
+        return { message: "An error occurred while saving the submission." };
+    }
+}
+
+
+export async function submitContactForm(prevState: any, formData: FormData) {
+    const data = {
+        name: formData.get("name") as string,
+        email: formData.get("email") as string,
+        phone: formData.get("phone") as string,
+        message: formData.get("message") as string,
+    };
+    return submitContact(data);
 }

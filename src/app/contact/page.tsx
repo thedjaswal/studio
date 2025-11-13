@@ -130,8 +130,8 @@ export default function ContactPage() {
                             </CardHeader>
                             <CardContent>
                                 <p className="text-muted-foreground mb-4">Click the button below to open the appointment request form.</p>
-                                <AppointmentModalTrigger asChild>
-                                    <Button className="w-full">Make an Appointment</Button>
+                                <AppointmentModalTrigger>
+                                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">Make an Appointment</Button>
                                 </AppointmentModalTrigger>
                             </CardContent>
                         </Card>
@@ -142,5 +142,3 @@ export default function ContactPage() {
     </div>
   );
 }
-
-    

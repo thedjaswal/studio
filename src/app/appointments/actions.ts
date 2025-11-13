@@ -25,56 +25,62 @@ async function ensureDataDirExists() {
     }
 }
 
-export async function submitAppointmentForm(prevState: any, formData: FormData) {
-  const parsed = schema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    phone: formData.get("phone"),
-    date: formData.get("date"),
-    message: formData.get("message"),
-  });
+export async function submitAppointment(data: {
+    name: string;
+    email: string;
+    phone?: string;
+    date?: string;
+    message: string;
+}) {
+    const parsed = schema.safeParse(data);
 
-  if (!parsed.success) {
-    const errorMessages = parsed.error.issues.map(issue => issue.message).join(' ');
-    return { message: errorMessages || "Invalid form data." };
-  }
-
-  const newSubmission = {
-    ...parsed.data,
-    timestamp: new Date().toISOString(),
-    type: "Appointment",
-  };
-
-  try {
-    // Append to Google Sheet first
-    await appendToSheet(newSubmission);
-  } catch(e) {
-    console.error("Failed to append to Google Sheet", e);
-    // Don't block the user if sheet fails, CSV is the fallback
-  }
-  
-  try {
-    await ensureDataDirExists();
-    
-    let fileContent = "";
-    try {
-        fileContent = await fs.readFile(appointmentsFilePath, 'utf8');
-    } catch (e) {
-        // File doesn't exist, will be created
+    if (!parsed.success) {
+        const errorMessages = parsed.error.issues.map(issue => issue.message).join(' ');
+        return { message: errorMessages || "Invalid form data." };
     }
 
-    const fileExistsAndHasContent = fileContent.trim().length > 0;
+    const newSubmission = {
+        ...parsed.data,
+        timestamp: new Date().toISOString(),
+        type: "Appointment",
+    };
 
-    const csvData = Papa.unparse([newSubmission], {
-        header: !fileExistsAndHasContent,
-        columns: ["timestamp", "name", "email", "phone", "date", "message", "type"]
-    });
+    try {
+        await appendToSheet(newSubmission);
+    } catch (e) {
+        console.error("Failed to append to Google Sheet", e);
+    }
 
-    await fs.appendFile(appointmentsFilePath, (fileExistsAndHasContent ? "\n" : "") + csvData);
+    try {
+        await ensureDataDirExists();
+        let fileContent = "";
+        try {
+            fileContent = await fs.readFile(appointmentsFilePath, 'utf8');
+        } catch (e) {
+            // File doesn't exist, will be created
+        }
 
-    return { message: "success" };
-  } catch (e) {
-    console.error(e);
-    return { message: "An error occurred while saving the appointment." };
-  }
+        const fileExistsAndHasContent = fileContent.trim().length > 0;
+        const csvData = Papa.unparse([newSubmission], {
+            header: !fileExistsAndHasContent,
+            columns: ["timestamp", "name", "email", "phone", "date", "message", "type"]
+        });
+
+        await fs.appendFile(appointmentsFilePath, (fileExistsAndHasContent ? "\n" : "") + csvData);
+        return { message: "success" };
+    } catch (e) {
+        console.error(e);
+        return { message: "An error occurred while saving the appointment." };
+    }
+}
+
+export async function submitAppointmentForm(prevState: any, formData: FormData) {
+  const data = {
+    name: formData.get("name") as string,
+    email: formData.get("email") as string,
+    phone: formData.get("phone") as string,
+    date: formData.get("date") as string,
+    message: formData.get("message") as string,
+  };
+  return submitAppointment(data);
 }

@@ -176,7 +176,7 @@ function HeroSection({ heroImage }: { heroImage: any }) {
           <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
             <Link href="/services">Learn More</Link>
           </Button>
-          <AppointmentModalTrigger asChild>
+          <AppointmentModalTrigger>
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
                 Make an Appointment
             </Button>
